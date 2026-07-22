@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ClozeBuddy — Standalone</title>
+<link rel="stylesheet" href="styles.css" />
+<script>
+  (function () {
+    try {
+      var mode = localStorage.getItem('cloze_standalone_theme');
+      var effective = (mode === 'dark' || mode === 'light') ? mode : ((window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', effective);
+    } catch (e) {}
+  }());
+</script>
+</head>
+<body>
+  <header>
+    <div class="header-title">ClozeBuddy</div>
+    <div class="header-spacer"></div>
+    <button id="btn-settings" type="button">Settings</button>
+  </header>
+  <main>
+    <div id="app-shell" class="cloze-shell">
+      <div id="cloze-status" class="cloze-meta" aria-live="polite"></div>
+      <div id="cloze-game"></div>
+      <div id="cloze-library"></div>
+      <div id="cloze-modal-root"></div>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
